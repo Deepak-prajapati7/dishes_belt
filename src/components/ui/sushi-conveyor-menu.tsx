@@ -361,8 +361,8 @@ export function SushiConveyorMenu({
     let bestY = -Infinity;
     for (let i = 0; i < L.count; i++) {
       const q = pose(g, s.offset, i);
-      const e = clamp(s.lift[i] ?? 0, 0, 1.2);
-      const grow = (1 + LIFT_SCALE * e) * (i === L.active ? 1.1 : 1);
+      const e = clamp(s.lift[i] ?? 0, 0, 1);
+      const grow = 1 + LIFT_SCALE * e;
       const rx = (g.d * q.k * grow) / 2;
       const ry = (g.d * TILT * q.k * grow) / 2;
       const dx = (px - q.x) / rx;
@@ -397,7 +397,7 @@ export function SushiConveyorMenu({
         if (Math.abs(s.target - s.offset) < 0.3 && Math.abs(s.v) < 4) { s.offset = s.target; s.v = 0; s.mode = RUN; }
       } else if (s.mode === RUN) {
         if (stopped) {
-          s.v *= Math.exp(-7.2 * h);
+          s.v *= Math.exp(-5.5 * h);
           if (Math.abs(s.v) < 0.02) s.v = 0;
         } else {
           let e = s.v - cruise;
@@ -411,7 +411,7 @@ export function SushiConveyorMenu({
         const goal = i === L.active ? 1 : 0;
         if (L.reduced) { s.lift[i] = goal; s.vlift[i] = 0; continue; }
         const x = s.lift[i] ?? 0;
-        const v = (s.vlift[i] ?? 0) + (330 * (goal - x) - 23 * (s.vlift[i] ?? 0)) * h;
+        const v = (s.vlift[i] ?? 0) + (240 * (goal - x) - 32 * (s.vlift[i] ?? 0)) * h;
         s.lift[i] = x + v * h;
         s.vlift[i] = v;
       }
@@ -748,7 +748,7 @@ export function SushiConveyorMenu({
   );
 
   const captionNode = (
-    <div id={`${uid}-caption`} aria-live="polite" data-caption className={`mx-auto mt-3 max-w-md px-2 text-center ${narrow ? "min-h-[3.75rem]" : "min-h-[2.75rem]"}`}>
+    <div id={`${uid}-caption`} aria-live="polite" data-caption className="mx-auto mt-3 min-h-[4.25rem] max-w-md px-2 text-center">
       <p className={`text-sm ${current ? "font-medium text-foreground" : "text-muted-foreground"}`}>
         {current ? <>{current.name} <span className="font-normal tabular-nums text-muted-foreground">· {current.price}</span></> : caption}
       </p>
