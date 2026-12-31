@@ -5,7 +5,7 @@ import { ArrowLeft, CakeSlice, Check, CreditCard, Drumstick, Leaf, Lock, Minus, 
 import SushiConveyorMenu from "@/components/ui/sushi-conveyor-menu";
 import type { ConveyorDish } from "@/components/ui/sushi-conveyor-menu";
 
-const REAL_FOOD = (name: string) => `/dishes/real/${name}.png`;
+const REAL_FOOD = (name: string) => `/dishes/real/${name}.webp`;
 
 export type DishCategory = "all" | "veg" | "non-veg" | "desserts";
 
@@ -496,7 +496,7 @@ function FullMenuDialog({
                   background: "radial-gradient(circle at 35% 30%, var(--card), color-mix(in oklab, var(--card) 80%, var(--muted-foreground)))",
                 }}
               >
-                <img src={item.image} alt="" className="size-full rounded-full object-cover" draggable={false} />
+                <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full rounded-full object-cover" draggable={false} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -654,7 +654,7 @@ function CartDialog({ lines, onClose, onQty, onRemove, onPaid }: {
                         className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 p-1"
                         style={{ borderColor: `var(--chart-${item.tier ?? 1})`, background: "radial-gradient(circle at 35% 30%, var(--card), color-mix(in oklab, var(--card) 80%, var(--muted-foreground)))" }}
                       >
-                        <img src={item.image} alt="" className="size-full rounded-full object-cover" draggable={false} />
+                        <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full rounded-full object-cover" draggable={false} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium">{item.name}</span>

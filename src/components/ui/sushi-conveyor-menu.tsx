@@ -871,6 +871,7 @@ export function SushiConveyorMenu({
                     <img
                       src={item.image}
                       alt=""
+                      decoding="async"
                       draggable={false}
                       onError={() => setFailed((old) => (old[item.id] ? old : { ...old, [item.id]: true }))}
                       className="pointer-events-none absolute inset-0 size-full select-none object-cover mix-blend-multiply dark:mix-blend-normal"
@@ -1061,7 +1062,7 @@ function DishDialog({ uid, item, index, total, labels, reduced, broken, source, 
               {broken ? (
                 <span className="absolute inset-0 bg-muted" />
               ) : (
-                <img src={item.image} alt={item.name} draggable={false} className="relative size-full select-none object-cover mix-blend-multiply dark:mix-blend-normal" />
+                <img src={item.image} alt={item.name} decoding="async" draggable={false} className="relative size-full select-none object-cover mix-blend-multiply dark:mix-blend-normal" />
               )}
             </span>
           </span>
