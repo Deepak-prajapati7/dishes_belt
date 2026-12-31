@@ -847,13 +847,17 @@ export function SushiConveyorMenu({
             aria-describedby={`${uid}-caption`}
             aria-haspopup="dialog"
             aria-current={isActive || undefined}
-            className="absolute left-0 top-0 cursor-pointer rounded-[50%] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            style={{ width: g.d, height: g.d * TILT, visibility: lifted === i ? "hidden" : undefined }}
+            className="absolute left-0 top-0 cursor-pointer rounded-[50%] will-change-transform outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            style={{ width: g.d, height: g.d * TILT, visibility: lifted === i ? "hidden" : undefined, contain: "layout style" }}
             onFocus={() => { if (pointer.current.id < 0) { stop(); setActive(i); } }}
             onClick={(event) => { const pending = pendingOpen.current; pendingOpen.current = -1; if (event.detail === 0 || pending === i) open(i); }}
           >
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-90">
-              <span ref={(node) => { shadows.current[i] = node; }} className="absolute inset-x-[5%] bottom-[-9%] top-[16%] rounded-[50%] bg-black" style={{ filter: `blur(${Math.max(2, g.d * 0.045).toFixed(1)}px)` }} />
+              <span
+                ref={(node) => { shadows.current[i] = node; }}
+                className="absolute inset-x-[2%] bottom-[-12%] top-[13%] rounded-[50%]"
+                style={{ background: "radial-gradient(ellipse at center, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.28) 48%, transparent 72%)" }}
+              />
             </span>
             <span ref={(node) => { lifts.current[i] = node; }} data-lift className="absolute inset-0">
               {/* Plate: rim disc with the food set in a round well at the centre. */}
